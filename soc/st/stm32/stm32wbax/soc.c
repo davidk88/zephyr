@@ -54,6 +54,7 @@ void stm32wba_init(void)
 	/* Enable PWR */
 	LL_AHB4_GRP1_EnableClock(LL_AHB4_GRP1_PERIPH_PWR);
 
+#ifdef PWR_CR3_REGSEL
 	LL_PWR_SetRegulatorSupply(SELECTED_POWER_SUPPLY);
 	if (SELECTED_POWER_SUPPLY == LL_PWR_SMPS_SUPPLY) {
 		while (!LL_PWR_IsActiveFlag_REGULATOR()) {
@@ -64,6 +65,7 @@ void stm32wba_init(void)
 			/* Wait until regulator supply switches to LDO */
 		}
 	}
+#endif
 }
 
 void soc_early_init_hook(void)
